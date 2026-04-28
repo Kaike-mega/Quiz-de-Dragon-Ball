@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Ball Quiz Mestre</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1 class="glitch" data-text="Dragon Ball Quiz">Dragon Ball Quiz</h1>
+            <p>Prove que você é o guerreiro mais forte do universo!</p>
+            <div class="rules">
+                <p>⭐ 20 Questões</p>
+                <p>⏱️ Responda rápido para mais pontos!</p>
+            </div>
+            <button id="start-btn" class="btn primary-btn">Eleve seu Ki (Iniciar)</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="header">
+                <div class="score-container">Pontos: <span id="score">0</span></div>
+                <div class="question-count">Questão <span id="current-q">1</span>/20</div>
+            </div>
+            
+            <div class="timer-bar-container">
+                <div id="timer-bar" class="timer-bar"></div>
+            </div>
+            
+            <h2 id="question-text">Pergunta aqui?</h2>
+            
+            <div id="options-container" class="options-grid">
+                <!-- Options will be injected here via JS -->
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <h1>Fim de Jogo!</h1>
+            <div class="result-stats">
+                <p>Pontuação Final: <span id="final-score" class="highlight">0</span></p>
+                <p>Acertos: <span id="correct-answers" class="highlight">0</span>/20</p>
+            </div>
+            
+            <div class="rank-container">
+                <h3>Seu Nível de Poder:</h3>
+                <h2 id="player-rank" class="rank-title">Humano</h2>
+                <p id="rank-desc">Continue treinando!</p>
+            </div>
+            
+            <button id="restart-btn" class="btn primary-btn">Treinar Novamente</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+:root {
+    --primary-color: #ff6a00;
+    --secondary-color: #ffc107;
+    --bg-dark: #0f111a;
+    --card-bg: rgba(20, 24, 36, 0.85);
+    --text-main: #f0f0f0;
+    --correct: #00e676;
+    --wrong: #ff1744;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: radial-gradient(circle at center, #1a1c29 0%, #08090d 100%);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Starry background effect (simple CSS approach) */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 160px 120px, #ffffff, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    opacity: 0.3;
+    z-index: -1;
+    animation: zoom 10s infinite alternate linear;
+}
+
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 106, 0, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 0 30px rgba(255, 106, 0, 0.15), inset 0 0 20px rgba(255, 193, 7, 0.05);
+    position: relative;
+    z-index: 1;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-family: 'Bangers', cursive;
+    font-size: 4rem;
+    letter-spacing: 2px;
+    color: var(--secondary-color);
+    text-shadow: 2px 2px 0 var(--primary-color), 4px 4px 10px rgba(255, 106, 0, 0.5);
+    margin-bottom: 1rem;
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.rules {
+    background: rgba(0,0,0,0.3);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.rules p {
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.btn {
+    font-family: 'Bangers', cursive;
+    font-size: 1.5rem;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.primary-btn {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(255, 106, 0, 0.4);
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 106, 0, 0.6);
+}
+
+.primary-btn:active {
+    transform: translateY(1px);
+}
+
+/* Quiz Screen */
+.header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+}
+
+.timer-bar-container {
+    width: 100%;
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.timer-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #00e676, var(--secondary-color), var(--primary-color));
+    border-radius: 10px;
+    transition: width 0.1s linear;
+}
+
+#question-text {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    min-height: 60px;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+}
+
+.option-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.option-btn:hover {
+    background: rgba(255, 193, 7, 0.1);
+    border-color: var(--secondary-color);
+    transform: scale(1.02);
+}
+
+.option-btn.correct {
+    background: rgba(0, 230, 118, 0.2);
+    border-color: var(--correct);
+    box-shadow: 0 0 15px rgba(0, 230, 118, 0.4);
+}
+
+.option-btn.wrong {
+    background: rgba(255, 23, 68, 0.2);
+    border-color: var(--wrong);
+    box-shadow: 0 0 15px rgba(255, 23, 68, 0.4);
+}
+
+.option-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Result Screen */
+.result-stats {
+    background: rgba(0,0,0,0.4);
+    width: 100%;
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+.result-stats p {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.result-stats p:last-child {
+    margin-bottom: 0;
+}
+
+.highlight {
+    color: var(--secondary-color);
+    font-size: 2rem;
+    font-family: 'Bangers', cursive;
+    letter-spacing: 2px;
+}
+
+.rank-container {
+    margin-bottom: 2rem;
+}
+
+.rank-title {
+    font-family: 'Bangers', cursive;
+    font-size: 3rem;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(255, 106, 0, 0.5);
+    margin: 0.5rem 0;
+    animation: pulse 1.5s infinite alternate;
+}
+
+#rank-desc {
+    color: #aaa;
+    font-style: italic;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); text-shadow: 0 0 10px rgba(255, 106, 0, 0.5); }
+    to { transform: scale(1.05); text-shadow: 0 0 20px rgba(255, 106, 0, 0.8); }
+}
+
+@media (max-width: 600px) {
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+    h1 { font-size: 3rem; }
+    .app-container { margin: 1rem; padding: 1.5rem; }
+}
